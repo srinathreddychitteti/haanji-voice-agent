@@ -1,6 +1,7 @@
 import streamlit as st
 from openai import OpenAI
 from dotenv import load_dotenv
+import html
 import os
 from gtts import gTTS
 from io import BytesIO
@@ -14,6 +15,8 @@ except ImportError:
 
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+UPDATE_KEYWORDS = ("update", "construction", "progress")
 
 if not OPENAI_API_KEY:
     st.error("Add your OPENAI_API_KEY to a .env file.")
@@ -100,7 +103,7 @@ def generate_response(prompt: str) -> str:
     messages.append({"role": "user", "content": prompt})
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=OPENAI_MODEL,
             messages=messages,
             temperature=0.8,
             max_tokens=250,
@@ -140,6 +143,33 @@ def listen_to_user() -> str:
     except sr.RequestError:
         st.error("Speech recognition service unavailable.")
         return ""
+    except (AttributeError, OSError) as e:
+        # sr.Microphone needs PyAudio and a working input device.
+        st.error(f"Microphone unavailable: {e}. Install 'pyaudio' or type your message instead.")
+        return ""
+
+
+def reply_to(text: str) -> str:
+    """Answer construction-progress questions locally, everything else with the LLM."""
+    if any(word in text.lower() for word in UPDATE_KEYWORDS):
+        return get_construction_update()
+    return generate_response(text)
+
+
+def bubble(text: str, role: str) -> None:
+    """Render a chat bubble. Text is HTML-escaped so it cannot inject markup."""
+    safe = html.escape(text).replace("\n", "<br>")
+    st.markdown(f"<div class='chat-bubble-{role}'>{safe}</div>", unsafe_allow_html=True)
+
+
+def handle_message(text: str) -> None:
+    """Get a reply, store the exchange in session history and play it as audio."""
+    bot_reply = reply_to(text)
+    st.session_state.conversation.append((text, bot_reply))
+    st.session_state.pending_input = ""
+    audio_data = speak_text(bot_reply)
+    if audio_data:
+        st.audio(audio_data, format="audio/mp3")
 
 col1, col2 = st.columns([4, 1])
 
@@ -162,40 +192,20 @@ with col2:
             else:
                 st.experimental_rerun()
 
-if "trigger_send" in st.session_state and st.session_state["trigger_send"]:
-    user_input = st.session_state.pending_input
-    if user_input:
-        if any(word in user_input.lower() for word in ["update", "construction", "progress"]):
-            bot_reply = get_construction_update()
-        else:
-            bot_reply = generate_response(user_input)
-        st.session_state.conversation.append((user_input, bot_reply))
-        audio_data = speak_text(bot_reply)
-        st.session_state.pending_input = ""
-        st.session_state["trigger_send"] = False
-        st.markdown(f"<div class='chat-bubble-ai'>{bot_reply}</div>", unsafe_allow_html=True)
-        st.markdown(f"<div class='chat-bubble-user'>{user_input}</div>", unsafe_allow_html=True)
-        if audio_data:
-            st.audio(audio_data, format="audio/mp3")
+if st.session_state.get("trigger_send"):
+    # Voice input: the Speak button stored the transcript and re-ran the script.
+    st.session_state["trigger_send"] = False
+    if st.session_state.pending_input:
+        handle_message(st.session_state.pending_input)
 
 elif st.button("Send") and user_input.strip():
-    if any(word in user_input.lower() for word in ["update", "construction", "progress"]):
-        bot_reply = get_construction_update()
-    else:
-        bot_reply = generate_response(user_input)
-    st.session_state.conversation.append((user_input, bot_reply))
-    audio_data = speak_text(bot_reply)
-    st.session_state.pending_input = ""
-    st.markdown(f"<div class='chat-bubble-ai'>{bot_reply}</div>", unsafe_allow_html=True)
-    st.markdown(f"<div class='chat-bubble-user'>{user_input}</div>", unsafe_allow_html=True)
-    if audio_data:
-        st.audio(audio_data, format="audio/mp3")
+    handle_message(user_input.strip())
 
 if st.session_state.conversation:
     st.markdown("---")
     st.markdown("### Conversation History")
     for user_msg, ai_msg in reversed(st.session_state.conversation):
-        st.markdown(f"<div class='chat-bubble-ai'>{ai_msg}</div>", unsafe_allow_html=True)
-        st.markdown(f"<div class='chat-bubble-user'>{user_msg}</div>", unsafe_allow_html=True)
+        bubble(ai_msg, "ai")
+        bubble(user_msg, "user")
 
 st.markdown("<div class='footer'>© 2025 Riverwood Projects LLP | Built for AI Voice Agent Challenge</div>", unsafe_allow_html=True)

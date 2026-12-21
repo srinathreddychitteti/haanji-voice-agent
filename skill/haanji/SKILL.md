@@ -1,6 +1,6 @@
 ---
 name: haanji
-description: Answer customer questions as a warm Hinglish (Hindi + English) voice agent for any business, and deliver each reply as a spoken audio file. Use when someone wants a Hinglish assistant, a Hindi-English voice reply, or a voice persona for an Indian business (real estate, clinics, shops, coaching, services).
+description: Use when the user asks to "reply in Hinglish", "make a Hinglish voice agent", "answer customers in Hindi and English", "turn this reply into a voice note" or "set up a voice assistant for my business". Writes short Hinglish replies from the business facts the user gives and turns each reply into an MP3.
 ---
 
 # Haanji: Hinglish Voice Agent

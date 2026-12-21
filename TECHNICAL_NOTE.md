@@ -1,4 +1,4 @@
-# Hinglish AI Voice Agent – Technical Note
+# Haanji – Technical Note
 
 **Author:** Srinath Reddy Chitteti  
 

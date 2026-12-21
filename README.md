@@ -1,4 +1,6 @@
-# Hinglish AI Voice Agent
+# Haanji
+
+**A Hinglish voice agent for any business.**
 
 [![CI](https://github.com/srinathreddychitteti/riverwood-ai-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/srinathreddychitteti/riverwood-ai-voice-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
@@ -82,7 +84,7 @@ See [TECHNICAL_NOTE.md](TECHNICAL_NOTE.md) for the stack, cost estimate and poss
 
 ## 🤖 Agent skill
 
-`skill/hinglish-voice-agent/` packages the same idea as a SKILL.md skill for AI agents such as Claude Code, Codex and Cursor: the agent replies in Hinglish from your business facts and turns the reply into an MP3.
+`skill/haanji/` packages the same idea as a SKILL.md skill for AI agents such as Claude Code, Codex and Cursor: the agent replies in Hinglish from your business facts and turns the reply into an MP3.
 
 ## 📄 License
 

@@ -3,11 +3,12 @@
 import html
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import gtts
+import openai
 import pytest
 from streamlit.testing.v1 import AppTest
-
 
 PERSONA_PATH = Path(__file__).resolve().parent.parent / "personas" / "greenleaf-homes.json"
 
@@ -87,3 +88,34 @@ def test_chat_bubbles_escape_html(app):
     history = " ".join(m.value for m in app.markdown)
     assert "&lt;b&gt;progress&lt;/b&gt;" in history
     assert "<b>progress</b>" not in history
+
+
+class FakeOpenAI:
+    """Stands in for the OpenAI client and records the messages it was sent."""
+
+    sent = []
+
+    def __init__(self, api_key=None):
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
+
+    def _create(self, **kwargs):
+        FakeOpenAI.sent.append(kwargs["messages"])
+        message = SimpleNamespace(content=" Ji, 2 BHK 48 lakh se start hota hai. ")
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+
+def test_other_questions_go_to_the_llm_with_persona_facts(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(gtts, "gTTS", FakeTTS)
+    monkeypatch.setattr(openai, "OpenAI", FakeOpenAI)
+    FakeOpenAI.sent = []
+    app = AppTest.from_file("../app.py", default_timeout=30).run()
+
+    app.text_input(key="text_input").input("2 BHK ka price?")
+    next(b for b in app.button if b.label == "Send").click().run()
+
+    assert not app.exception
+    system_prompt = FakeOpenAI.sent[-1][0]["content"]
+    assert "GreenLeaf Homes" in system_prompt and "48 lakh" in system_prompt
+    history = " ".join(m.value for m in app.markdown)
+    assert "Ji, 2 BHK 48 lakh se start hota hai." in history

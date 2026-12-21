@@ -100,7 +100,7 @@ with st.sidebar:
         for update in PERSONA["updates"]:
             st.markdown(f"- {update}")
     st.markdown("---")
-    st.markdown("**Hinglish AI Voice Agent**")
+    st.markdown("**Powered by Haanji**, a Hinglish voice agent")
     st.markdown("**By:** Srinath Reddy Chitteti")
 
 if "conversation" not in st.session_state:
@@ -227,4 +227,4 @@ if st.session_state.conversation:
         bubble(ai_msg, "ai")
         bubble(user_msg, "user")
 
-st.markdown(f"<div class='footer'>{html.escape(PERSONA['business_name'])} | Hinglish AI Voice Agent</div>", unsafe_allow_html=True)
+st.markdown(f"<div class='footer'>{html.escape(PERSONA['business_name'])} | Powered by Haanji</div>", unsafe_allow_html=True)

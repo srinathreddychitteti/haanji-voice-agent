@@ -7,6 +7,7 @@ Usage:
     python speak.py "Namaste! Aapka swagat hai." --out reply.mp3
     python speak.py --file reply.txt --lang en --tld co.in
 """
+
 import argparse
 import io
 import sys

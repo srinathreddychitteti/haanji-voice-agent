@@ -2,7 +2,7 @@
 
 **A Hinglish voice agent for any business.**
 
-[![CI](https://github.com/srinathreddychitteti/riverwood-ai-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/srinathreddychitteti/riverwood-ai-voice-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/srinathreddychitteti/haanji-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/srinathreddychitteti/haanji-voice-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -21,8 +21,8 @@ The business, its facts and its news updates come from a small JSON **persona** 
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/srinathreddychitteti/riverwood-ai-voice-agent.git
-cd riverwood-ai-voice-agent
+git clone https://github.com/srinathreddychitteti/haanji-voice-agent.git
+cd haanji-voice-agent
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

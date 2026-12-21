@@ -1,7 +1,6 @@
-# Riverwood AI Voice Agent – Technical Note
+# Hinglish AI Voice Agent – Technical Note
 
-**Submitted by:** Srinath Reddy Chitteti  
-**Challenge:** Riverwood AI Voice Agent Internship Challenge  
+**Author:** Srinath Reddy Chitteti  
 
 ---
 
@@ -14,6 +13,7 @@
 | Text-to-Speech | Google Text-to-Speech (gTTS) |
 | Speech-to-Text | SpeechRecognition + PyAudio |
 | Environment Management | python-dotenv |
+| Business Persona | JSON file (`PERSONA_FILE`) |
 | Runtime | Python 3.10+ |
 
 ---
@@ -25,8 +25,9 @@
 3. **GPT-4o-mini** generates contextual and warm replies in Hinglish.
 4. **Text-to-Speech (gTTS)** converts the AI reply into natural spoken voice.
 5. **Session Memory** preserves conversation history.
-6. **Construction Update Simulation** gives random project progress messages.
-7. **Environment Variables** protect API keys via `.env`.
+6. **Persona File** supplies the business name, facts and latest updates, so the app works for any business.
+7. **Latest Updates** answers progress questions from the persona's updates list.
+8. **Environment Variables** protect API keys via `.env`.
 
 ---
 
@@ -37,8 +38,8 @@
 - Human-like speech output.
 - Context memory during session.
 - Automatic voice trigger after speaking.
-- Simulated construction progress updates.
-- Riverwood-branded UI with sidebar and history.
+- Business updates from the persona file.
+- Persona-branded UI with sidebar and history.
 
 ---
 

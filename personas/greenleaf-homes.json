@@ -1,0 +1,15 @@
+{
+  "assistant_name": "Asha",
+  "business_name": "GreenLeaf Homes",
+  "tagline": "Namaste, chai pee li? Meet Asha, your friendly Hinglish voice assistant!",
+  "facts": "GreenLeaf Homes is a fictional builder used as a demo. It builds 2 and 3 BHK apartments in a gated township in Sector 12 of a fictional town called Navpur. 2 BHK flats start at 48 lakh and 3 BHK flats at 65 lakh, and the team helps with home loans. The site office is open from 10 am to 6 pm on all days. For anything else, customers can call the sales desk.",
+  "updates": [
+    "Tower B ki slab casting complete ho gayi hai.",
+    "Clubhouse ka kaam 80% tak complete ho chuka hai.",
+    "Landscaping team ne plantation start kar diya hai.",
+    "Electrical wiring ka phase 2 next week se start hoga.",
+    "Drainage system ka inspection successfully complete ho gaya hai."
+  ],
+  "tts_lang": "hi",
+  "tts_tld": "co.in"
+}
